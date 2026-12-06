@@ -7,6 +7,8 @@ import androidx.lifecycle.ViewModel;
 import com.supptic.spamguard.data.AnalyseRepository;
 import com.supptic.spamguard.model.Analyse;
 
+import java.util.List;
+
 public class AnalyseViewModel extends ViewModel {
     private final AnalyseRepository repository;
     private final MutableLiveData<Analyse> analyse = new MutableLiveData<>();
@@ -14,7 +16,7 @@ public class AnalyseViewModel extends ViewModel {
     private final MutableLiveData<String> erreur = new MutableLiveData<>();
 
     public AnalyseViewModel() {
-        this(new AnalyseRepository());
+        this(AnalyseRepository.getInstance());
     }
 
     AnalyseViewModel(AnalyseRepository repository) {
@@ -31,6 +33,14 @@ public class AnalyseViewModel extends ViewModel {
 
     public LiveData<String> getErreur() {
         return erreur;
+    }
+
+    public LiveData<List<Analyse>> getHistorique() {
+        return repository.getHistorique();
+    }
+
+    public void viderHistorique() {
+        repository.viderHistorique();
     }
 
     public void lancerAnalyse(String texte) {

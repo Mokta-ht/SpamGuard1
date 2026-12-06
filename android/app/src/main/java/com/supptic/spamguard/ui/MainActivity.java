@@ -3,6 +3,7 @@ package com.supptic.spamguard.ui;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -13,6 +14,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.supptic.spamguard.R;
 import com.supptic.spamguard.model.Analyse;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
@@ -43,6 +45,15 @@ public class MainActivity extends AppCompatActivity {
         resultLabel = findViewById(R.id.result_label);
         resultProbability = findViewById(R.id.result_probability);
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_historique) {
+                startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
+            }
+            return false;
+        });
 
         findViewById(R.id.paste_button).setOnClickListener(view -> collerDepuisPressePapiers());
         analyseButton.setOnClickListener(view ->

@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primary">#FF315D9B</color>
+    <color name="primary_container">#FFD8E2FF</color>
+    <color name="surface">#FFFAF9FF</color>
+    <color name="ham_green">#FF2E7D32</color>
+    <color name="spam_red">#FFB3261E</color>
 </resources>

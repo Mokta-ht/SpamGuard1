@@ -11,4 +11,9 @@
     <string name="result_ham">Message légitime</string>
     <string name="spam_probability">Probabilité de spam : %1$s</string>
     <string name="server_error">Impossible de joindre le serveur.</string>
+    <string name="menu_historique">Historique</string>
+    <string name="historique_title">Historique des analyses</string>
+    <string name="historique_empty_title">Aucune analyse</string>
+    <string name="historique_empty_message">Les messages que vous analyserez apparaîtront ici.</string>
+    <string name="menu_vider_historique">Vider l’historique</string>
 </resources>
