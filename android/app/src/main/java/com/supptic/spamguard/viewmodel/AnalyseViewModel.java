@@ -10,6 +10,8 @@ import com.supptic.spamguard.data.Resultat;
 import com.supptic.spamguard.model.Analyse;
 import com.supptic.spamguard.model.InfosModele;
 
+import java.util.List;
+
 public class AnalyseViewModel extends ViewModel {
     private final AnalyseRepository repository;
     private final ModeleRepository modeleRepository;
@@ -19,7 +21,7 @@ public class AnalyseViewModel extends ViewModel {
     private final MutableLiveData<Resultat<InfosModele>> infos = new MutableLiveData<>();
 
     public AnalyseViewModel() {
-        this(new AnalyseRepository(), new ModeleRepository());
+        this(AnalyseRepository.getInstance(), new ModeleRepository());
     }
 
     AnalyseViewModel(AnalyseRepository repository, ModeleRepository modeleRepository) {
@@ -61,6 +63,14 @@ public class AnalyseViewModel extends ViewModel {
                 infos.postValue(Resultat.erreur(message));
             }
         });
+    }
+
+    public LiveData<List<Analyse>> getHistorique() {
+        return repository.getHistorique();
+    }
+
+    public void viderHistorique() {
+        repository.viderHistorique();
     }
 
     public void lancerAnalyse(String texte) {

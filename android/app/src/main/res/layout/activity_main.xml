@@ -53,14 +53,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
+                android:accessibilityLiveRegion="polite"
                 android:gravity="top|start"
                 android:hint="@string/message_hint"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLength="1000"
                 android:minHeight="144dp"
-                android:padding="16dp"
-                android:accessibilityLiveRegion="polite" />
+                android:padding="16dp" />
 
             <Button
                 android:id="@+id/paste_button"

@@ -12,4 +12,6 @@
     <color name="text_primary">#FF172033</color>
     <color name="text_secondary">#FF667085</color>
     <color name="outline">#FFDDE3EC</color>
+    <color name="ham_green">#FF2E7D32</color>
+    <color name="spam_red">#FFB3261E</color>
 </resources>

@@ -60,6 +60,10 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ModeleActivity.class));
                 return true;
             }
+            if (item.getItemId() == R.id.action_historique) {
+                startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
+            }
             return false;
         });
 
