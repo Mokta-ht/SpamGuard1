@@ -28,4 +28,9 @@
     <string name="nb_entrainement_format">%1$d messages d’entraînement</string>
     <string name="nb_test_format">%1$d messages de test</string>
     <string name="source_dataset">Données : SMS Spam Collection (Almeida &amp; Hidalgo, 2011, UCI).</string>
+    <string name="menu_historique">Historique</string>
+    <string name="historique_title">Historique des analyses</string>
+    <string name="historique_empty_title">Aucune analyse</string>
+    <string name="historique_empty_message">Les messages que vous analyserez apparaîtront ici.</string>
+    <string name="menu_vider_historique">Vider l’historique</string>
 </resources>
