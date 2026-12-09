@@ -56,6 +56,7 @@ public class AnalyseViewModel extends ViewModel {
         etatServeur.setValue(Resultat.chargement());
         repository.verifierServeur(resultat -> etatServeur.postValue(resultat));
     }
+
     public void chargerInfos() {
         Resultat<InfosModele> resultatActuel = infos.getValue();
         if (resultatActuel != null && resultatActuel.etat == Resultat.Etat.CHARGEMENT) {
