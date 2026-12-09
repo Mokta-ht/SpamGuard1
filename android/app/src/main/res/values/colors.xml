@@ -14,4 +14,6 @@
     <color name="outline">#FFDDE3EC</color>
     <color name="ham_green">#FF2E7D32</color>
     <color name="spam_red">#FFB3261E</color>
+    <color name="safe">#FF2E7D32</color>
+    <color name="danger">#FFB3261E</color>
 </resources>

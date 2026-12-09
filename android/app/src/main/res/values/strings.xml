@@ -11,6 +11,9 @@
     <string name="result_ham">Message légitime</string>
     <string name="spam_probability">Probabilité de spam : %1$s</string>
     <string name="server_error">Impossible de joindre le serveur.</string>
+    <string name="server_checking">Vérification…</string>
+    <string name="server_online">Serveur en ligne</string>
+    <string name="server_offline">Serveur hors ligne</string>
     <string name="titre_modele">À propos du modèle</string>
     <string name="menu_modele">Modèle</string>
     <string name="section_performances">Performances</string>

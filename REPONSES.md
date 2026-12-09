@@ -21,3 +21,38 @@ vocabulaire français. Les termes français spécifiques à une arnaque peuvent
 être inconnus du vocabulaire TF-IDF, ce qui peut produire une probabilité plus
 faible ou une mauvaise classification. Pour améliorer ce cas, il faudrait
 ajouter des données SMS françaises étiquetées, puis réentraîner le modèle.
+
+## Partie finale — Intégration de l'API hébergée
+
+### A — Routes de l'API
+
+Réponses vérifiées sur `https://spamguard.sikapal.org` le 9 décembre 2026.
+
+| Méthode | URL | Corps envoyé (JSON) | HTTP | Réponse (JSON) |
+|---|---|---|---:|---|
+| GET | `/api/sante` | Aucun | 200 | `{"statut":"ok"}` |
+| GET | `/api/modele` | Aucun | 200 | `{"algorithme":"Naive Bayes","exactitude":0.9874,"precision_spam":0.9927,"rappel_spam":0.9128,"f1_spam":0.951,"nb_entrainement":4459,"nb_test":1115,"date_entrainement":"2026-11-11 19:17"}` |
+| POST | `/api/analyser` | `{"texte":"Congratulations! You have won a free prize. Click here to claim your reward now."}` | 200 | `{"spam":true,"label":"spam","probabilite_spam":0.9998}` |
+| POST | `/api/analyser` (texte vide) | `{"texte":""}` | 422 | `{"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}` |
+
+L'interface Retrofit est `ApiService.java`; la réponse d'analyse est la classe
+`ReponseAnalyse.java`.
+
+### D — Comprendre les erreurs réseau
+
+Les erreurs DNS et TLS dépendent de la version Android, du réseau et de l'état
+de la résolution DNS. Les messages ci-dessous sont les causes/types attendus;
+le message précis est désormais celui fourni par l'exception et visible dans
+l'application et Logcat.
+
+| Situation | Méthode | Message ou exception attendue | Explication |
+|---|---|---|---|
+| Téléphone en mode avion | `onFailure` | Exception réseau, souvent `UnknownHostException` ou `ConnectException` | Aucune connexion au serveur n'est possible. |
+| Faute de frappe dans le domaine | `onFailure` | `UnknownHostException` | Le nom d'hôte ne peut pas être résolu par DNS. |
+| URL `http://` au lieu de `https://` | `onFailure` | `UnknownServiceException` (trafic HTTP en clair refusé) | Android bloque par défaut le trafic HTTP non chiffré. |
+| Route `api/sant` | `onResponse` | `Erreur HTTP 404 : {"detail":"Not Found"}` | Le serveur est joint, mais la route n'existe pas. |
+| Texte composé uniquement d'espaces, sans validation côté app | `onResponse` | `Erreur HTTP 422 : {"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}` | L'API supprime les espaces, puis refuse le texte devenu vide. |
+
+La valeur correcte de l'URL de base se termine par `/`. Sans ce caractère,
+Retrofit refuse de construire le client avec `IllegalArgumentException` :
+`baseUrl must end in /`.

@@ -1,5 +1,7 @@
 package com.supptic.spamguard.data;
 
+import android.util.Log;
+
 import com.supptic.spamguard.model.InfosModele;
 import com.supptic.spamguard.network.ApiService;
 import com.supptic.spamguard.network.RetrofitClient;
@@ -9,6 +11,8 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class ModeleRepository {
+    private static final String TAG = "ModeleRepository";
+
     public interface ResultatCallback {
         void onSucces(InfosModele infos);
 
@@ -45,8 +49,13 @@ public class ModeleRepository {
 
             @Override
             public void onFailure(Call<InfosModele> call, Throwable cause) {
-                callback.onErreur("Impossible de joindre le serveur. Vérifiez votre connexion "
-                        + "et que l’API SpamGuard est démarrée.");
+                String type = cause.getClass().getSimpleName();
+                String details = cause.getMessage();
+                String message = type + (details == null || details.isEmpty()
+                        ? ""
+                        : " : " + details);
+                Log.e(TAG, "Échec de la requête réseau : " + message, cause);
+                callback.onErreur(message);
             }
         });
     }
