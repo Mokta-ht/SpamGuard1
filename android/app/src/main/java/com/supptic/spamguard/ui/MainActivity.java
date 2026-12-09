@@ -3,6 +3,7 @@ package com.supptic.spamguard.ui;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -11,8 +12,12 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.supptic.spamguard.R;
 import com.supptic.spamguard.model.Analyse;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
@@ -34,6 +39,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         messageInput = findViewById(R.id.message_input);
         analyseButton = findViewById(R.id.analyse_button);
@@ -43,6 +53,20 @@ public class MainActivity extends AppCompatActivity {
         resultLabel = findViewById(R.id.result_label);
         resultProbability = findViewById(R.id.result_probability);
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setOnMenuItemClickListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.action_modele) {
+                startActivity(new Intent(this, ModeleActivity.class));
+                return true;
+            }
+            if (itemId == R.id.action_historique) {
+                startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
+            }
+            return false;
+        });
 
         findViewById(R.id.paste_button).setOnClickListener(view -> collerDepuisPressePapiers());
         analyseButton.setOnClickListener(view ->

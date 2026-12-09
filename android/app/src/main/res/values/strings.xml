@@ -11,4 +11,26 @@
     <string name="result_ham">Message légitime</string>
     <string name="spam_probability">Probabilité de spam : %1$s</string>
     <string name="server_error">Impossible de joindre le serveur.</string>
+    <string name="titre_modele">À propos du modèle</string>
+    <string name="menu_modele">Modèle</string>
+    <string name="section_performances">Performances</string>
+    <string name="section_donnees">Données</string>
+    <string name="reessayer">Réessayer</string>
+    <string name="metrique_exactitude">Exactitude</string>
+    <string name="aide_exactitude">Messages bien classés</string>
+    <string name="metrique_precision">Précision</string>
+    <string name="aide_precision">Alertes justifiées</string>
+    <string name="metrique_rappel">Rappel</string>
+    <string name="aide_rappel">Arnaques détectées</string>
+    <string name="metrique_f1">F1-score</string>
+    <string name="aide_f1">Équilibre précision / rappel</string>
+    <string name="date_format">Entraîné le %1$s</string>
+    <string name="nb_entrainement_format">%1$d messages d’entraînement</string>
+    <string name="nb_test_format">%1$d messages de test</string>
+    <string name="source_dataset">Données : SMS Spam Collection (Almeida &amp; Hidalgo, 2011, UCI).</string>
+    <string name="menu_historique">Historique</string>
+    <string name="historique_title">Historique des analyses</string>
+    <string name="historique_empty_title">Aucune analyse</string>
+    <string name="historique_empty_message">Les messages que vous analyserez apparaîtront ici.</string>
+    <string name="menu_vider_historique">Vider l’historique</string>
 </resources>

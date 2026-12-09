@@ -5,20 +5,28 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.supptic.spamguard.data.AnalyseRepository;
+import com.supptic.spamguard.data.ModeleRepository;
+import com.supptic.spamguard.data.Resultat;
 import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.InfosModele;
+
+import java.util.List;
 
 public class AnalyseViewModel extends ViewModel {
     private final AnalyseRepository repository;
+    private final ModeleRepository modeleRepository;
     private final MutableLiveData<Analyse> analyse = new MutableLiveData<>();
     private final MutableLiveData<Boolean> chargement = new MutableLiveData<>(false);
     private final MutableLiveData<String> erreur = new MutableLiveData<>();
+    private final MutableLiveData<Resultat<InfosModele>> infos = new MutableLiveData<>();
 
     public AnalyseViewModel() {
-        this(new AnalyseRepository());
+        this(AnalyseRepository.getInstance(), new ModeleRepository());
     }
 
-    AnalyseViewModel(AnalyseRepository repository) {
+    AnalyseViewModel(AnalyseRepository repository, ModeleRepository modeleRepository) {
         this.repository = repository;
+        this.modeleRepository = modeleRepository;
     }
 
     public LiveData<Analyse> getAnalyse() {
@@ -31,6 +39,38 @@ public class AnalyseViewModel extends ViewModel {
 
     public LiveData<String> getErreur() {
         return erreur;
+    }
+
+    public LiveData<Resultat<InfosModele>> getInfos() {
+        return infos;
+    }
+
+    public LiveData<List<Analyse>> getHistorique() {
+        return repository.getHistorique();
+    }
+
+    public void viderHistorique() {
+        repository.viderHistorique();
+    }
+
+    public void chargerInfos() {
+        Resultat<InfosModele> resultatActuel = infos.getValue();
+        if (resultatActuel != null && resultatActuel.etat == Resultat.Etat.CHARGEMENT) {
+            return;
+        }
+
+        infos.setValue(Resultat.chargement());
+        modeleRepository.chargerInfos(new ModeleRepository.ResultatCallback() {
+            @Override
+            public void onSucces(InfosModele resultat) {
+                infos.postValue(Resultat.succes(resultat));
+            }
+
+            @Override
+            public void onErreur(String message) {
+                infos.postValue(Resultat.erreur(message));
+            }
+        });
     }
 
     public void lancerAnalyse(String texte) {
