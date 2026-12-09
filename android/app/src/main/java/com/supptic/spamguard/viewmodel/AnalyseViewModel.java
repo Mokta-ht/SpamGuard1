@@ -6,8 +6,10 @@ import androidx.lifecycle.ViewModel;
 
 import com.supptic.spamguard.data.AnalyseRepository;
 import com.supptic.spamguard.data.ModeleRepository;
+import com.supptic.spamguard.data.Rappel;
 import com.supptic.spamguard.data.Resultat;
 import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.InfosModele;
 
 import java.util.List;
@@ -19,6 +21,7 @@ public class AnalyseViewModel extends ViewModel {
     private final MutableLiveData<Boolean> chargement = new MutableLiveData<>(false);
     private final MutableLiveData<String> erreur = new MutableLiveData<>();
     private final MutableLiveData<Resultat<InfosModele>> infos = new MutableLiveData<>();
+    private final MutableLiveData<Resultat<EtatServeur>> etatServeur = new MutableLiveData<>();
 
     public AnalyseViewModel() {
         this(AnalyseRepository.getInstance(), new ModeleRepository());
@@ -45,6 +48,14 @@ public class AnalyseViewModel extends ViewModel {
         return infos;
     }
 
+    public LiveData<Resultat<EtatServeur>> getEtatServeur() {
+        return etatServeur;
+    }
+
+    public void verifierServeur() {
+        etatServeur.setValue(Resultat.chargement());
+        repository.verifierServeur(resultat -> etatServeur.postValue(resultat));
+    }
     public void chargerInfos() {
         Resultat<InfosModele> resultatActuel = infos.getValue();
         if (resultatActuel != null && resultatActuel.etat == Resultat.Etat.CHARGEMENT) {

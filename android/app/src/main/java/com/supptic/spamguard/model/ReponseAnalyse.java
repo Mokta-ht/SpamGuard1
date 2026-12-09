@@ -20,4 +20,9 @@ public class ReponseAnalyse {
     public double getProbabiliteSpam() {
         return probabiliteSpam;
     }
+
+    public int getConfiance() {
+        double probabiliteVerdict = spam ? probabiliteSpam : 1 - probabiliteSpam;
+        return (int) Math.round(probabiliteVerdict * 100);
+    }
 }

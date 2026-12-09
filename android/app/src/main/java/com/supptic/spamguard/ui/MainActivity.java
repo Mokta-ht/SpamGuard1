@@ -4,6 +4,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -18,8 +19,11 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.chip.Chip;
 import com.supptic.spamguard.R;
+import com.supptic.spamguard.data.Resultat;
 import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
 import java.text.NumberFormat;
@@ -33,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     private View resultPanel;
     private TextView resultLabel;
     private TextView resultProbability;
+    private Chip chipServeur;
     private AnalyseViewModel viewModel;
 
     @Override
@@ -52,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
         resultPanel = findViewById(R.id.result_panel);
         resultLabel = findViewById(R.id.result_label);
         resultProbability = findViewById(R.id.result_probability);
+        chipServeur = findViewById(R.id.chipServeur);
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
@@ -79,6 +85,39 @@ public class MainActivity extends AppCompatActivity {
         viewModel.getChargement().observe(this, this::afficherChargement);
         viewModel.getErreur().observe(this, this::afficherErreur);
         viewModel.getAnalyse().observe(this, this::afficherResultat);
+        viewModel.getEtatServeur().observe(this, this::afficherEtatServeur);
+        chipServeur.setOnClickListener(view -> viewModel.verifierServeur());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (viewModel != null) {
+            viewModel.verifierServeur();
+        }
+    }
+
+    private void afficherEtatServeur(Resultat<EtatServeur> resultat) {
+        if (resultat == null || resultat.etat == Resultat.Etat.CHARGEMENT) {
+            chipServeur.setText(R.string.server_checking);
+            chipServeur.setChipBackgroundColor(
+                    ColorStateList.valueOf(getColor(R.color.on_primary_20)));
+            chipServeur.setTextColor(getColor(R.color.on_primary));
+            chipServeur.setContentDescription(getString(R.string.server_checking));
+            return;
+        }
+
+        boolean enLigne = resultat.etat == Resultat.Etat.SUCCES
+                && resultat.donnees != null
+                && "ok".equalsIgnoreCase(resultat.donnees.getStatut());
+        chipServeur.setText(enLigne ? R.string.server_online : R.string.server_offline);
+        chipServeur.setChipBackgroundColor(ColorStateList.valueOf(getColor(
+                enLigne ? R.color.safe : R.color.danger)));
+        chipServeur.setTextColor(getColor(R.color.on_primary));
+        chipServeur.setContentDescription(enLigne
+                ? getString(R.string.server_online)
+                : getString(R.string.server_offline)
+                        + (resultat.message == null ? "" : ": " + resultat.message));
     }
 
     private void collerDepuisPressePapiers() {
