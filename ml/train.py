@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import joblib
@@ -106,8 +107,11 @@ def main() -> None:
 
     metrics = {
         "model": best_name,
+        "date_entrainement": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "f1_spam": best["f1_spam"],
         "dataset_size": int(len(data)),
+        "nb_entrainement": int(len(X_train)),
+        "nb_test": int(len(X_test)),
         "class_distribution": {
             label: int(count) for label, count in data["label"].value_counts().items()
         },
