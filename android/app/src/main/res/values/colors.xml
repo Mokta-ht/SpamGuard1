@@ -16,4 +16,6 @@
     <color name="spam_red">#FFB3261E</color>
     <color name="safe">#FF2E7D32</color>
     <color name="danger">#FFB3261E</color>
+    <color name="spam_container">#FFFFF1F0</color>
+    <color name="ham_container">#FFEAF6EC</color>
 </resources>
