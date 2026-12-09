@@ -1,50 +1,59 @@
 # SpamGuard
 
-SpamGuard classifies English SMS messages as `ham` (legitimate) or `spam`.
-Its training data is the SMS Spam Collection in `ml/data/SMSSpamCollection`.
+Détection de SMS frauduleux : modèle scikit-learn + API FastAPI + app Android
+(TP Sup'Ptic, Licence 3).
 
-## Setup
-
-From the repository root, create and activate a virtual environment, then install
-the dependencies:
+## 1. Entraîner le modèle
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-```
-
-## Train the model
-
-```powershell
 python ml/train.py
 ```
 
-Training compares Multinomial Naive Bayes and balanced Logistic Regression
-using the spam-class F1 score. It writes the selected pipeline to
-`ml/modele/spam_model.joblib` and its evaluation results to
-`ml/modele/metrics.json`.
-
-## Run the API
-
-Train the model first, then start the FastAPI development server:
+## 2. Lancer l'API
 
 ```powershell
-python -m uvicorn api.main:app --reload
+python -m uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-The API is available at `http://127.0.0.1:8000`:
+Documentation : http://localhost:8000/docs
 
-- `GET /api/sante` reports service health.
-- `GET /api/modele` returns the saved evaluation metrics.
-- `POST /api/analyser` accepts `{"texte": "..."}` (1–1,000 characters).
+Les endpoints disponibles sont `GET /api/sante`, `GET /api/modele` et
+`POST /api/analyser`.
 
-Example request:
+## 3. Lancer l'app
 
-```json
-{"texte": "Congratulations! You have won a free prize"}
-```
+Ouvrir le dossier `android/` dans Android Studio, démarrer un émulateur ou un
+téléphone Android, puis lancer l'application.
 
-The analysis response contains `spam`, `label` (`spam` or `ham`), and
-`probabilite_spam`. The bundled dataset is English, so French messages may not
-be classified as reliably.
+Pour l'émulateur, l'API doit être accessible via `http://10.0.2.2:8000/`.
+
+## Résultats obtenus (jeu de test)
+
+| Modèle | Exactitude | Précision spam | Rappel spam | F1 spam |
+|---|---:|---:|---:|---:|
+| Naive Bayes | 98,57 % | 100,00 % | 89,26 % | 94,33 % |
+| Régression logistique | 98,30 % | 94,52 % | 92,62 % | 93,56 % |
+
+Le modèle retenu par `ml/train.py` est celui ayant le meilleur F1 sur la classe
+`spam`. Les métriques actuelles sont enregistrées dans
+`ml/modele/metrics.json`.
+
+## Captures
+
+| Analyse (arnaque) | Analyse (fiable) | Historique | Modèle |
+|---|---|---|---|
+| ![](captures/spam.png) | ![](captures/fiable.png) | ![](captures/historique.png) | ![](captures/modele.png) |
+
+## Données
+
+Almeida, T. & Hidalgo, J. (2011). SMS Spam Collection [Dataset].
+UCI Machine Learning Repository.
+https://doi.org/10.24432/C5CC84 - licence CC BY 4.0
+
+## Auteurs
+
+- MOKTAR HAMAN TCHIOUTO (étudiant B)
+- DOUKNA ISRAEL SALEM (étudiant A)
