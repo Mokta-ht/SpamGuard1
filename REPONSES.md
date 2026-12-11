@@ -1,5 +1,7 @@
 # Réponses aux questions de cours
 
+**Nom de l'étudiant : MOKTAR HAMAN TCHIOUTO**
+
 ## Étape 1 — Évaluation du modèle
 
 1. Un modèle qui répond toujours `ham` aurait une exactitude de `4 825 / 5 572`, soit environ **86,6 %**, car 4 825 messages du dataset sont légitimes. Cette exactitude est trompeuse : le modèle ne détecterait aucun spam et son rappel pour la classe `spam` serait de 0 %.
@@ -47,7 +49,7 @@ l'application et Logcat.
 
 | Situation | Méthode | Message ou exception attendue | Explication |
 |---|---|---|---|
-| Téléphone en mode avion | `onFailure` | Exception réseau, souvent `UnknownHostException` ou `ConnectException` | Aucune connexion au serveur n'est possible. |
+| Téléphone en mode avion | `onFailure` | `UnknownHostException : Unable to resolve host "spamguard.sikapal.org": No address associated with hostname` (observé sur le téléphone) | Le mode avion coupe l'accès réseau et le nom du serveur ne peut pas être résolu. |
 | Faute de frappe dans le domaine | `onFailure` | `UnknownHostException` | Le nom d'hôte ne peut pas être résolu par DNS. |
 | URL `http://` au lieu de `https://` | `onFailure` | `UnknownServiceException` (trafic HTTP en clair refusé) | Android bloque par défaut le trafic HTTP non chiffré. |
 | Route `api/sant` | `onResponse` | `Erreur HTTP 404 : {"detail":"Not Found"}` | Le serveur est joint, mais la route n'existe pas. |
@@ -56,3 +58,8 @@ l'application et Logcat.
 La valeur correcte de l'URL de base se termine par `/`. Sans ce caractère,
 Retrofit refuse de construire le client avec `IllegalArgumentException` :
 `baseUrl must end in /`.
+
+Captures prises sur le téléphone réel :
+
+- Serveur en ligne et détection du spam : [captures/test-api-en-ligne-moktar.jpeg](captures/test-api-en-ligne-moktar.jpeg)
+- Mode avion et serveur hors ligne : [captures/test-api-hors-ligne-moktar.jpeg](captures/test-api-hors-ligne-moktar.jpeg)
