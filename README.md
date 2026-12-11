@@ -55,6 +55,17 @@ Le modèle retenu par `ml/train.py` est celui ayant le meilleur F1 sur la classe
 |---|---|---|---|
 | ![](captures/spam.png) | ![](captures/fiable.png) | ![](captures/historique.png) | ![](captures/modele.png) |
 
+### Tests sur téléphone réel — API hébergée
+
+Testés sur un téléphone Android connecté par USB :
+
+- **Serveur en ligne** : l'API répond et l'arnaque est détectée.
+- **Mode avion** : l'état passe hors ligne et l'exception réseau est affichée.
+
+| Serveur en ligne | Mode avion |
+|---|---|
+| ![Serveur en ligne et spam détecté](captures/test-api-en-ligne-moktar.jpeg) | ![Serveur hors ligne en mode avion](captures/test-api-hors-ligne-moktar.jpeg) |
+
 ## Données
 
 Almeida, T. & Hidalgo, J. (2011). SMS Spam Collection [Dataset].
@@ -67,6 +78,8 @@ https://doi.org/10.24432/C5CC84 - licence CC BY 4.0
 - DOUKNA ISRAEL SALEM (étudiant A)
 
 ## Questions de compréhension — API hébergée
+
+**Nom : MOKTAR HAMAN TCHIOUTO**
 
 1. **Pourquoi une seule ligne Java a-t-elle changé ?** Retrofit encapsule
    l'adresse de l'API dans son URL de base. Les routes, les formats JSON et les
